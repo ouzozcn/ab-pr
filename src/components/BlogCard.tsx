@@ -18,7 +18,7 @@ export default function BlogCard({
 }: BlogCardProps) {
 	return (
 		<div
-			className={`Blog__Card flex flex-col bg-white  hover:shadow-lg transition-all duration-300 ease-in-out rounded-xl p-4 md:p-8 gap-4 border border-stone-200 ${className}`}
+			className={`Blog__Card relative flex flex-col bg-white hover:shadow-lg focus-within:ring-2 focus-within:ring-(--brand-primary) transition-all duration-300 ease-in-out rounded-xl p-4 md:p-8 gap-4 border border-stone-200 ${className}`}
 		>
 			<div className="Blog__Card__Image">
 				{image ? (
@@ -46,6 +46,8 @@ export default function BlogCard({
 					size="large"
 					rounded
 					to={readMoreHref}
+					ariaLabel={`${title} — Daha Fazla Oku`}
+					className="after:absolute after:inset-0 after:rounded-xl after:content-['']"
 					endIcon={<ArrowRightIcon size={24} />}
 				/>
 			</div>

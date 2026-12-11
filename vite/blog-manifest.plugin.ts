@@ -13,6 +13,7 @@ interface ManifestEntry {
 	date: string;
 	slug: string;
 	image?: string;
+	pinned?: boolean;
 }
 
 /** Keys (`globKey`) must match `import.meta.glob("../content/blog/*.mdx")` from `src/lib/blog-posts.ts`. */
@@ -51,9 +52,13 @@ export function blogSummariesManifestPlugin(): Plugin {
 				slug,
 			};
 			if (typeof fm.image === "string") entry.image = fm.image;
+			if (fm.pinned === true) entry.pinned = true;
 			entries.push(entry);
 		}
-		entries.sort((a, b) => b.date.localeCompare(a.date));
+		entries.sort((a, b) =>
+			Number(b.pinned === true) - Number(a.pinned === true) ||
+			b.date.localeCompare(a.date),
+		);
 		return entries;
 	}
 
